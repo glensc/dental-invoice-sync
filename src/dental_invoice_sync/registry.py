@@ -1,0 +1,36 @@
+from __future__ import annotations
+
+from importlib.metadata import entry_points
+from typing import Protocol
+
+from .errors import InvoiceParseError
+
+PLUGIN_GROUP = "dental_invoice_sync.parsers"
+
+
+class ParserPlugin(Protocol):
+    """Contract a parser plugin must satisfy to be listed by the registry."""
+
+    name: str
+
+
+class ParserRegistry:
+    def __init__(self) -> None:
+        self._parsers: dict[str, ParserPlugin] = {}
+        self._load_entry_points()
+
+    def _load_entry_points(self) -> None:
+        discovered = entry_points()
+        plugins = (
+            discovered.select(group=PLUGIN_GROUP)
+            if hasattr(discovered, "select")
+            else discovered.get(PLUGIN_GROUP, [])
+        )
+        for entry_point in plugins:
+            plugin = entry_point.load()()
+            if not getattr(plugin, "name", None):
+                raise InvoiceParseError(f"Parser plugin {entry_point.name!r} has no .name")
+            self._parsers[plugin.name] = plugin
+
+    def names(self) -> list[str]:
+        return sorted(self._parsers)
