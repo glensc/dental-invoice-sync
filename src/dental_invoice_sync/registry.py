@@ -6,6 +6,7 @@ from typing import Protocol
 
 from .errors import InvoiceParseError
 from .models import Invoice
+from .parsers.phr_lumi import PhrLumiParser
 
 PLUGIN_GROUP = "dental_invoice_sync.parsers"
 
@@ -28,7 +29,7 @@ class ParserPlugin(Protocol):
 
 class ParserRegistry:
     def __init__(self) -> None:
-        self._parsers: dict[str, ParserPlugin] = {}
+        self._parsers: dict[str, ParserPlugin] = {"phr-lumi": PhrLumiParser()}
         self._load_entry_points()
 
     def _load_entry_points(self) -> None:
