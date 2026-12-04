@@ -1,0 +1,14 @@
+TASULISE TEENUSE ARVE NR. 61098
+Arve kuupäev: 24.11.2026
+PHR OÜ Arve saaja
+Narva mnt. 1 nimi: Example Patient
+Tallinn 10111 isikukood: REDACTED
+aadress: Tallinn
+Registrikood: 10359765
+hammas kood kirjeldus hind kogus summa
+11,21,24 P017 Poleerimine 13.00 2 26.00
+44 P402 Injektsioonanesteesia 20.00 1 20.00
+44 P030 Kahe pinna täidis 119.00 1 119.00
+Raviarst: Dr Example (D00000)
+Visiidid: 24.11.2026 Summa: 165.00 EUR
+Arve väljastas (24.11.2026 11:24): Example Clerk
