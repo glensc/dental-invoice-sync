@@ -54,3 +54,26 @@ class ParserRegistry:
 
     def names(self) -> list[str]:
         return sorted(self._parsers)
+
+    def parse(self, text: str, source_file: Path, parser_name: str = "auto") -> Invoice:
+        if parser_name != "auto":
+            parser = self._parsers.get(parser_name)
+            if parser is None:
+                raise InvoiceParseError(
+                    f"Unknown parser {parser_name!r}. Available parsers: {', '.join(self.names())}"
+                )
+            return parser.parse(text, source_file)
+
+        matches = [parser for parser in self._parsers.values() if parser.can_parse(text)]
+        if not matches:
+            raise InvoiceParseError(
+                "No parser recognized this invoice. Available parsers: "
+                + ", ".join(self.names())
+                + ". Add a plugin for this clinic/invoice layout."
+            )
+        if len(matches) > 1:
+            names = ", ".join(parser.name for parser in matches)
+            raise InvoiceParseError(
+                f"More than one parser matched ({names}); choose one explicitly."
+            )
+        return matches[0].parse(text, source_file)
