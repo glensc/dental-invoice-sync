@@ -9,7 +9,7 @@ from ..errors import InvoiceParseError
 from ..models import Invoice, TreatmentLine
 
 _DATE = r"\d{2}\.\d{2}\.\d{4}"
-_AMOUNT = r"\d+(?:[.,]\d{2})"
+_AMOUNT = r"\d+(?: \d{3})*(?:[.,]\d{2})"
 _TOOTH = r"(?:\d{1,2}(?:\s*,\s*\d{1,2})*|--|—)"
 _CODE = r"[A-Z]?\d{3,6}"
 _TREATMENT_RE = re.compile(
