@@ -144,7 +144,7 @@ def _provider(text: str) -> tuple[str, str]:
             if index + 1 < len(lines):
                 candidate = lines[index + 1]
                 # The first line below the provider is the street address on this layout.
-                if re.search(r"\b(mnt|tn|tee|väljak|põik|tänav|t\.)\b", candidate, re.IGNORECASE):
+                if re.search(r"\b(?:mnt|tn|tee|väljak|põik|tänav)\b|\bt\.(?=\s|$)", candidate, re.IGNORECASE):
                     # Text extraction joins the left provider column and right customer
                     # column on the same line (e.g. "Narva mnt. 1 nimi: ...").
                     candidate = re.split(
