@@ -8,6 +8,10 @@ version = "0.1.0"
 description = "Import dental treatment rows from emailed PDF invoices into Google Sheets"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.12,<1",
+  "rich>=13.7,<15",
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
