@@ -28,9 +28,10 @@ class ParserRegistry:
         )
         for entry_point in plugins:
             plugin = entry_point.load()()
-            if not getattr(plugin, "name", None):
-                raise InvoiceParseError(f"Parser plugin {entry_point.name!r} has no .name")
-            self._parsers[plugin.name] = plugin
+            name = getattr(plugin, "name", None)
+            if not isinstance(name, str) or not name:
+                raise InvoiceParseError(f"Parser plugin {entry_point.name!r} has no valid .name")
+            self._parsers[name] = plugin
 
     def names(self) -> list[str]:
         return sorted(self._parsers)
