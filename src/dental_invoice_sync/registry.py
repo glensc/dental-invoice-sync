@@ -27,7 +27,12 @@ class ParserRegistry:
             else discovered.get(PLUGIN_GROUP, [])
         )
         for entry_point in plugins:
-            plugin = entry_point.load()()
+            try:
+                plugin = entry_point.load()()
+            except Exception as exc:
+                raise InvoiceParseError(
+                    f"Could not load parser plugin {entry_point.name!r}: {exc}"
+                ) from exc
             name = getattr(plugin, "name", None)
             if not isinstance(name, str) or not name:
                 raise InvoiceParseError(f"Parser plugin {entry_point.name!r} has no valid .name")
