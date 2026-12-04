@@ -28,10 +28,18 @@ class ParserRegistry:
         )
         for entry_point in plugins:
             try:
-                plugin = entry_point.load()()
+                factory = entry_point.load()
             except Exception as exc:
                 raise InvoiceParseError(
                     f"Could not load parser plugin {entry_point.name!r}: {exc}"
+                ) from exc
+            if not callable(factory):
+                raise InvoiceParseError(f"Parser plugin {entry_point.name!r} is not callable")
+            try:
+                plugin = factory()
+            except Exception as exc:
+                raise InvoiceParseError(
+                    f"Could not instantiate parser plugin {entry_point.name!r}: {exc}"
                 ) from exc
             name = getattr(plugin, "name", None)
             if not isinstance(name, str) or not name:
