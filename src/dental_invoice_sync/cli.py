@@ -4,6 +4,7 @@ import typer
 from rich.console import Console
 
 from . import __version__
+from .registry import ParserRegistry
 
 app = typer.Typer(
     name="dental-invoice-sync",
@@ -22,6 +23,13 @@ def _root() -> None:
 def version() -> None:
     """Show installed version."""
     console.print(__version__)
+
+
+@app.command()
+def parsers() -> None:
+    """List built-in and installed parser plugins."""
+    for name in ParserRegistry().names():
+        console.print(name)
 
 
 def main() -> None:
