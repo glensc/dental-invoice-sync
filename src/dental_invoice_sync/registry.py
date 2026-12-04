@@ -10,6 +10,12 @@ from .models import Invoice
 PLUGIN_GROUP = "dental_invoice_sync.parsers"
 
 
+def _require_parser_methods(parser: object, label: str) -> None:
+    for method in ("can_parse", "parse"):
+        if not callable(getattr(parser, method, None)):
+            raise InvoiceParseError(f"Parser {label} has no callable .{method}")
+
+
 class ParserPlugin(Protocol):
     """Contract a parser plugin must satisfy to be listed by the registry."""
 
@@ -50,6 +56,7 @@ class ParserRegistry:
             name = getattr(plugin, "name", None)
             if not isinstance(name, str) or not name:
                 raise InvoiceParseError(f"Parser plugin {entry_point.name!r} has no valid .name")
+            _require_parser_methods(plugin, f"plugin {entry_point.name!r}")
             self._parsers[name] = plugin
 
     def names(self) -> list[str]:
@@ -62,6 +69,7 @@ class ParserRegistry:
                 raise InvoiceParseError(
                     f"Unknown parser {parser_name!r}. Available parsers: {', '.join(self.names())}"
                 )
+            _require_parser_methods(parser, repr(parser_name))
             return parser.parse(text, source_file)
 
         matches = [parser for parser in self._parsers.values() if parser.can_parse(text)]
