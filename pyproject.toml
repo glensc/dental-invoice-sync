@@ -13,6 +13,9 @@ dependencies = [
   "rich>=13.7,<15",
 ]
 
+[project.scripts]
+dental-invoice-sync = "dental_invoice_sync.cli:app"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 
