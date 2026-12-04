@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from importlib.metadata import entry_points
+from pathlib import Path
 from typing import Protocol
 
 from .errors import InvoiceParseError
+from .models import Invoice
 
 PLUGIN_GROUP = "dental_invoice_sync.parsers"
 
@@ -12,6 +14,10 @@ class ParserPlugin(Protocol):
     """Contract a parser plugin must satisfy to be listed by the registry."""
 
     name: str
+
+    def can_parse(self, text: str) -> bool: ...
+
+    def parse(self, text: str, source_file: Path) -> Invoice: ...
 
 
 class ParserRegistry:
